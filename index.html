@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pingu Adventure | Kernel Panic Systems</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <h1>🐧PINGU TAKES THE PAGE</h1>
+    <p>Hijack the actual DOM elements to unburden the KPS server!</p>
+</header>
+
+<main class="game-container">
+
+    <section class="hud">
+        <span>⭐ Score: <b id="score">0</b></span>
+        <span>❤️ Vies: <b id="lives">5</b></span>
+        <span>🌟 Étoiles: <b id="stars-count">0/5</b></span>
+        <span>🎯 Niveau: <b id="level-display">EASY 🟢</b></span>
+        <span>🔋 DOM: <progress id="dom-progress" value="0" max="5"></progress></span>
+    </section>
+
+    <section id="level-one">
+
+        <div id="game-world">
+
+            <!-- ÉCRAN D'ACCUEIL / MENU -->
+            <div id="start-screen" class="overlay-screen">
+                <h2>🐧 Ready to save the penguin?</h2>
+                <p>Choisis ton niveau :</p>
+
+                <div class="difficulty-buttons">
+                    <button type="button" class="diff-btn easy selected" data-level="easy">🟢 EASY </button>
+                    <button type="button" class="diff-btn medium" data-level="medium">🟡 MEDIUM </button>
+                    <button type="button" class="diff-btn hard" data-level="hard">🔴 HARD </button>
+                </div>
+
+                <button type="button" id="play-btn">▶️ PLAY</button>
+            </div>
+
+            <div id="pingu">🐧</div>
+
+            <!-- Sol principal -->
+            <footer class="platform ground"></footer>
+
+            <!-- Les 4 étages colorés -->
+            <button type="button" class="platform platform-1 bounce" tabindex="-1" disabled></button>
+            <p class="platform platform-2"></p>
+            <div class="platform platform-3"></div>
+            <h3 class="platform platform-4"></h3>
+
+            <!-- Bouton interactif Freeze Bugs -->
+            <button type="button" id="freeze-btn" class="interactive-btn" tabindex="-1" disabled>❄️ Freeze Bugs</button>
+
+            <!-- Étoiles (jusqu'à 7 selon le niveau) -->
+            <div class="star star-1">⭐</div>
+            <div class="star star-2">⭐</div>
+            <div class="star star-3">⭐</div>
+            <div class="star star-4">⭐</div>
+            <div class="star star-5">⭐</div>
+            <div class="star star-6">🌟</div>
+            <div class="star star-7">🌟</div>
+
+            <!-- Ennemis selon le niveau -->
+            <div class="enemy enemy-ground">👾</div>
+            <div class="enemy enemy-sky">🦠</div>
+            <div class="enemy enemy-boss">🔥</div>
+
+        </div>
+
+        <div class="controls">
+            ← → Bouger | ESPACE Sauter 
+        </div>
+
+    </section>
+
+    <!-- ÉCRAN DE FIN -->
+    <section id="game-message" class="hidden">
+
+        <h2 id="message-title"></h2>
+        <p id="message-text"></p>
+
+        <div class="end-buttons">
+            <button type="button" id="next-level-btn" class="hidden">➡️ Go to Next Level</button>
+            <button type="button" id="restart-btn">🔄 Replay this level</button>
+            <button type="button" id="menu-btn">🏠 home</button>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    Made with ❤️ 
+</footer>
+
+<script src="script.js" defer></script>
+
+</body>
+</html>
